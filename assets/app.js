@@ -255,7 +255,7 @@
       return '<div class="drill"><div class="q"><small>' + "abcd"[i] + ")</small>" + esc(it.q) + '</div><label class="opt" style="display:inline-block"><input type="radio" name="t2' + i + '" value="1"> richtig</label> <label class="opt" style="display:inline-block"><input type="radio" name="t2' + i + '" value="0"> falsch</label></div>';
     }).join("") + "</div>");
     o.push('<div class="card"><h2>Lesen Teil 3 (2.5 pts) — Überschrift</h2><div class="passage">' + esc(m.t3.text).replace(/\n/g, "<br>") + "</div>" + m.t3.options.map(function (a, i) { return '<label class="ad opt"><input type="radio" name="t3" value="' + i + '"> <b>' + "abc"[i] + ")</b> " + esc(a) + "</label>"; }).join("") + "</div>");
-    o.push('<div class="card"><h2>Schreiben Teil 4 (6 pts, 20 min)</h2><div class="passage">' + esc(m.t4.prompt) + "</div><ul>" + m.t4.bullets.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") + '</ul><textarea id="mock-text" placeholder="Write directly — no draft!"></textarea><div class="row" style="margin-top:8px"><button data-act="manalyze">✔ Check my text</button><span class="small mut" id="mock-wc"></span></div><ul class="flags" id="mock-fl"></ul><details><summary>Model answer</summary><div class="learn"><pre>' + esc(m.t4.model) + "</pre></div></details></div>");
+    o.push('<div class="card"><h2>Schreiben Teil 4 (6 pts, 20 min)</h2><div class="passage">' + esc(m.t4.prompt) + "</div><ul>" + m.t4.bullets.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") + '</ul><textarea id="mock-text" placeholder="Write directly — no draft!"></textarea><div class="row" style="margin-top:8px"><button data-act="manalyze" data-m="' + m.id + '">✔ Check my text</button><span class="small mut" id="mock-wc"></span></div><ul class="flags" id="mock-fl"></ul><details><summary>Model answer</summary><div class="learn"><pre>' + esc(m.t4.model) + "</pre></div></details></div>");
     o.push('<div class="card"><h2>Sprechen (15 pts, 15 min) — say it aloud</h2><p class="mut small">Record yourself or say it to a wall; then score honestly (Teil 5: 3 pts, Teil 6: 6 pts, Teil 7: 6 pts).</p>' +
       "<h3>Teil 5 — Kennenlernen</h3><ul>" + m.s5.map(function (q) { return "<li>" + esc(q) + "</li>"; }).join("") + "</ul>" +
       "<h3>Teil 6 — Foto</h3><p>" + esc(m.s6.note) + "</p><ul>" + m.s6.photos.map(function (q) { return "<li>" + esc(q) + "</li>"; }).join("") + "</ul>" +
@@ -327,7 +327,8 @@
     } else if (a === "rvnext") { review.idx++; review.answered = false; route(); }
     else if (a === "mstart") startMockTimer();
     else if (a === "manalyze") {
-      var tx = $("#mock-text").value; $("#mock-fl").innerHTML = flagsHtml(Checker.analyze(tx, { type: "write", mode: "formal", minWords: 40 }));
+      var mm = window.MOCKS.filter(function (x) { return x.id === el.getAttribute("data-m"); })[0];
+      var tx = $("#mock-text").value; $("#mock-fl").innerHTML = flagsHtml(Checker.analyze(tx, { type: "write", mode: mm.t4.mode || "formal", minWords: 40 }));
     } else if (a === "mfinish") finishMock(el.getAttribute("data-m"));
     else if (a === "xcopy") Exporter.copy(Exporter.markdown()).then(function (ok) { if (ok) Exporter.markExported(); toast(ok ? "Copied — paste it into your AI chat" : "Copy failed — use Download"); });
     else if (a === "xcopynew") Exporter.copy(Exporter.markdown({ onlyNew: true })).then(function (ok) { if (ok) Exporter.markExported(); toast(ok ? "Copied new answers" : "Copy failed"); });

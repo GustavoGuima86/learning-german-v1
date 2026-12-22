@@ -28,13 +28,13 @@ Each hour: 5-min mistakes review → learn → say aloud (🔊 de-DE) → auto-g
 
 - **Mistakes deck** (spaced repetition 1/3/7/14/30 days). Wrong answers and checker flags are added automatically; seeded with your old error log.
 - **Writing/speaking checker**: greeting/closing, English words, verb-final after weil/dass/obwohl/damit/wenn, deshalb order, noun capitals, umlauts.
-- **Mock exams** with 65-min timer and Lesen auto-scoring + pass/fail rule (≥18/30, ≥7.5 written, ≥7.5 oral).
+- **8 mock exams** (official Modelltest + 7 practice sets on work, health, housing, leisure, services, transport) with 65-min timer and Lesen auto-scoring + pass/fail rule (≥18/30, ≥7.5 written, ≥7.5 oral).
 - **Export to an AI coach** (Export page): a Markdown report with grading instructions, quiz mistakes, all your texts, mock scores and the open deck. The AI answers with a `NEW CARDS` block (`wrong => correct`) you paste back to add cards.
 - **Backup/restore** as JSON (merge by newest record).
 
 ## Layout
 
 - `index.html`, `assets/` — app shell, router (`app.js`), storage (`store.js`), export (`export.js`), checker (`checker.js`), styles
-- `data/` — all lesson content (`hours-*.js`), mocks, tips, seed cards. Edit these to change the course.
+- `data/` — all lesson content (`hours-*.js`), mocks (`mocks.js`, `mocks-more.js`), tips, seed cards. Edit these to change the course.
 
 Speech dictation (🎤) needs Chrome/Edge. Everything else works in any modern browser.
